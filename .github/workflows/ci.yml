@@ -31,11 +31,11 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5
         with:
-          version: 2026.11.14
+          version: 2026.12.2
           install_args: rust gh github:kjanat/actionlint
       - name: Validate workflows
         run: mise x -- actionlint
-      - uses: crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888 # v1.52.2
+      - uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
       - uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5 # v6
       - name: Verify release publisher
         run: mise run publisher-check

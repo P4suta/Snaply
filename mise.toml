@@ -1,5 +1,5 @@
 [tools]
-rust = { version = "1.100.0", components = ["clippy", "rustfmt"] }
+rust = { version = "1.100.1", components = ["clippy", "rustfmt"] }
 gh = "2.106.0"
 "cargo:kani-verifier" = { version = "0.68.0", os = ["linux", "macos"] }
 "cargo:cargo-audit" = "0.23.0"
@@ -12,7 +12,7 @@ lefthook = "2.2.4"
 "cargo:committed" = "1.1.12"
 # Typo linter for the lefthook pre-commit hook (config: _typos.toml); mirrors the crate-ci/typos check in ci.yml so the local and CI signals match.
 # cargo backend.
-"cargo:typos-cli" = "1.52.2"
+"cargo:typos-cli" = "1.53.0"
 
 [settings]
 idiomatic_version_file_enable_tools = ["dotnet"]
