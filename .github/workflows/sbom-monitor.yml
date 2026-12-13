@@ -58,10 +58,10 @@ jobs:
             echo "tag=$tag"
             echo "sbom=$sbom"
           } >> "$GITHUB_OUTPUT"
-      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
         if: steps.release.outputs.available == 'true'
         with:
-          tool: osv-scanner@2.3.6
+          tool: osv-scanner@2.7.1
       - name: Scan shipped SBOM
         id: scan
         if: steps.release.outputs.available == 'true'
