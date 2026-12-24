@@ -697,7 +697,7 @@ mod tests {
 
     #[test]
     fn command_uses_fixed_host_api_and_has_no_mutation_by_default() {
-        let command = api_command("repos/P4suta/Snaply/releases", &[]);
+        let command = api_command("repos/34dipity/Snaply/releases", &[]);
         let args: Vec<_> = command.get_args().map(|s| s.to_str().unwrap()).collect();
         assert_eq!(
             args,
@@ -705,7 +705,7 @@ mod tests {
                 "api",
                 "--hostname",
                 "github.com",
-                "repos/P4suta/Snaply/releases",
+                "repos/34dipity/Snaply/releases",
                 "--method",
                 "GET"
             ]
@@ -715,7 +715,7 @@ mod tests {
     #[test]
     fn mutations_use_one_explicit_method_and_preserve_the_upload_host() {
         let endpoint =
-            "https://uploads.github.com/repos/P4suta/Snaply/releases/4/assets?name=LICENSE";
+            "https://uploads.github.com/repos/34dipity/Snaply/releases/4/assets?name=LICENSE";
         for method in ["POST", "PATCH"] {
             let command = api_command(
                 endpoint,
@@ -735,7 +735,7 @@ mod tests {
         let asset = fixture_file(&bytes);
         let (address, server) = fixture_server(vec![fixture_response("200 OK", b"{\"ok\":true}")]);
         let endpoint =
-            format!("http://{address}/repos/P4suta/Snaply/releases/4/assets?name=LICENSE");
+            format!("http://{address}/repos/34dipity/Snaply/releases/4/assets?name=LICENSE");
         let result = api_with_command(
             &endpoint,
             fixture_command(
@@ -757,7 +757,7 @@ mod tests {
         assert!(
             requests[0]
                 .line
-                .starts_with("POST /repos/P4suta/Snaply/releases/4/assets?name=LICENSE ")
+                .starts_with("POST /repos/34dipity/Snaply/releases/4/assets?name=LICENSE ")
         );
         assert!(
             requests[0]
@@ -780,7 +780,7 @@ mod tests {
             "200 OK",
             b"{\"id\":4,\"draft\":false}",
         )]);
-        let endpoint = format!("http://{address}/repos/P4suta/Snaply/releases/4");
+        let endpoint = format!("http://{address}/repos/34dipity/Snaply/releases/4");
         let result = api_with_command(
             &endpoint,
             fixture_command(&endpoint, &["--method", "PATCH", "-F", "draft=false"]),
@@ -792,7 +792,7 @@ mod tests {
         assert!(
             requests[0]
                 .line
-                .starts_with("PATCH /repos/P4suta/Snaply/releases/4 ")
+                .starts_with("PATCH /repos/34dipity/Snaply/releases/4 ")
         );
         assert!(
             requests[0]
@@ -813,7 +813,7 @@ mod tests {
             .set_nonblocking(true)
             .expect("set bounded fixture accept");
         let address = listener.local_addr().expect("read fixture address");
-        let next = format!("http://{address}/repos/P4suta/Snaply/releases?page=2");
+        let next = format!("http://{address}/repos/34dipity/Snaply/releases?page=2");
         let responses = vec![
             FixtureResponse {
                 status: "200 OK",
@@ -842,7 +842,7 @@ mod tests {
                 })
                 .collect::<Vec<_>>()
         });
-        let endpoint = format!("http://{address}/repos/P4suta/Snaply/releases?per_page=100");
+        let endpoint = format!("http://{address}/repos/34dipity/Snaply/releases?per_page=100");
         let output = api_with_command(
             &endpoint,
             fixture_command(&endpoint, &["--paginate", "--slurp"]),
@@ -853,12 +853,12 @@ mod tests {
         assert!(
             requests[0]
                 .line
-                .starts_with("GET /repos/P4suta/Snaply/releases?per_page=100 ")
+                .starts_with("GET /repos/34dipity/Snaply/releases?per_page=100 ")
         );
         assert!(
             requests[1]
                 .line
-                .starts_with("GET /repos/P4suta/Snaply/releases?page=2 ")
+                .starts_with("GET /repos/34dipity/Snaply/releases?page=2 ")
         );
         let pages = serde_json::from_slice::<Vec<Vec<RemoteRelease>>>(&output)
             .expect("gh --paginate --slurp returns an array of pages");
@@ -870,7 +870,7 @@ mod tests {
     #[test]
     fn gh_http_error_with_empty_body_is_not_a_successful_empty_response() {
         let (address, server) = fixture_server(vec![fixture_response("401 Unauthorized", b"")]);
-        let endpoint = format!("http://{address}/repos/P4suta/Snaply/releases");
+        let endpoint = format!("http://{address}/repos/34dipity/Snaply/releases");
         let result = api_with_command(&endpoint, fixture_command(&endpoint, &[]));
         assert!(result.is_err());
         let requests = server.join().expect("fixture server completes");
@@ -878,7 +878,7 @@ mod tests {
         assert!(
             requests[0]
                 .line
-                .starts_with("GET /repos/P4suta/Snaply/releases ")
+                .starts_with("GET /repos/34dipity/Snaply/releases ")
         );
     }
 

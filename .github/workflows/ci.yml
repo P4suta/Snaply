@@ -118,8 +118,6 @@ jobs:
           fi
           echo "all required CI jobs passed"
 
-  # The one status check branch protection requires,
-  # named the same in every P4suta repository.
   # It passes only when every job it needs succeeded or was skipped.
   required:
     name: required

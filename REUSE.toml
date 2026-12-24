@@ -1,7 +1,7 @@
 version = 1
 SPDX-PackageName = "Snaply"
 SPDX-PackageSupplier = "P4suta"
-SPDX-PackageDownloadLocation = "https://github.com/P4suta/Snaply"
+SPDX-PackageDownloadLocation = "https://github.com/34dipity/Snaply"
 
 [[annotations]]
 path = ["*", "**/*"]

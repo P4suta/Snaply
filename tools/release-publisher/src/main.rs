@@ -1,7 +1,7 @@
 use snaply_release_publisher::{core, engine, github::GitHub};
 use std::path::PathBuf;
 
-const HELP: &str = "snaply-release-publisher --repo P4suta/Snaply --tag vMAJOR.MINOR.PATCH --sha LOWERCASE_SHA [--assets DIRECTORY] [--apply | --check-identity]\nDefault: print a read-only publication plan; --assets is required.\n--apply: create or resume a verified draft, upload missing bytes, and publish.\n--check-identity: only verify the remote tag, main ancestry, and version.\nPublished targets, changed bytes, uncertain writes, and mismatched assets fail.\nNo asset replacement, deletion, tag creation, or automatic retry is supported.";
+const HELP: &str = "snaply-release-publisher --repo 34dipity/Snaply --tag vMAJOR.MINOR.PATCH --sha LOWERCASE_SHA [--assets DIRECTORY] [--apply | --check-identity]\nDefault: print a read-only publication plan; --assets is required.\n--apply: create or resume a verified draft, upload missing bytes, and publish.\n--check-identity: only verify the remote tag, main ancestry, and version.\nPublished targets, changed bytes, uncertain writes, and mismatched assets fail.\nNo asset replacement, deletion, tag creation, or automatic retry is supported.";
 
 fn main() {
     if let Err(error) = execute() {
@@ -49,8 +49,8 @@ fn execute() -> Result<(), String> {
     let tag = tag.ok_or("--tag is required")?;
     let sha = sha.ok_or("--sha is required")?;
     core::validate_identity(&repo, &tag, &sha)?;
-    if repo != "P4suta/Snaply" {
-        return Err("publisher is scoped to P4suta/Snaply".to_owned());
+    if repo != "34dipity/Snaply" {
+        return Err("publisher is scoped to 34dipity/Snaply".to_owned());
     }
     if check_identity {
         if apply || assets.is_some() {

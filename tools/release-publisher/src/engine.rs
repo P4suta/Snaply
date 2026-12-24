@@ -162,7 +162,7 @@ pub fn run(
 mod tests {
     use super::*;
 
-    const REPO: &str = "P4suta/Snaply";
+    const REPO: &str = "34dipity/Snaply";
     const TAG: &str = "v1.2.3";
     const SHA: &str = "0123456789abcdef0123456789abcdef01234567";
     const NAMES: [&str; 8] = [
