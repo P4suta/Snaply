@@ -417,7 +417,7 @@ mod tests {
     #[test]
     fn accepts_canonical_identity_without_numeric_overflow() {
         for (repo, tag) in [
-            ("P4suta/Snaply", TAG),
+            ("34dipity/Snaply", TAG),
             ("owner-name/repo_name.v2", "v0.0.0"),
             ("a/b", "v999999999999999999999999999999.2.3"),
         ] {
