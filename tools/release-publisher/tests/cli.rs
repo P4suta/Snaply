@@ -19,6 +19,33 @@ fn help_describes_read_only_default_and_explicit_publication() {
 }
 
 #[test]
+fn accepts_only_the_repository_that_it_publishes() {
+    for (repo, reason) in [
+        (
+            "34dipity/Snaply",
+            "--check-identity cannot publish or inspect package assets",
+        ),
+        (
+            "another/repository",
+            "publisher is scoped to 34dipity/Snaply",
+        ),
+    ] {
+        let output = run(&[
+            "--repo",
+            repo,
+            "--tag",
+            "v1.2.3",
+            "--sha",
+            "0123456789abcdef0123456789abcdef01234567",
+            "--check-identity",
+            "--apply",
+        ]);
+        let error: serde_json::Value = serde_json::from_slice(&output.stderr).unwrap();
+        assert_eq!(error["error"], reason);
+    }
+}
+
+#[test]
 fn refuses_malformed_or_conflicting_arguments_before_any_github_request() {
     for args in [
         vec![],
@@ -33,7 +60,7 @@ fn refuses_malformed_or_conflicting_arguments_before_any_github_request() {
         ],
         vec![
             "--repo",
-            "P4suta/Snaply",
+            "34dipity/Snaply",
             "--tag",
             "v1.2.3",
             "--sha",
@@ -41,7 +68,7 @@ fn refuses_malformed_or_conflicting_arguments_before_any_github_request() {
         ],
         vec![
             "--repo",
-            "P4suta/Snaply",
+            "34dipity/Snaply",
             "--tag",
             "v1.2.3",
             "--sha",
@@ -49,7 +76,7 @@ fn refuses_malformed_or_conflicting_arguments_before_any_github_request() {
             "--check-identity",
             "--apply",
         ],
-        vec!["--repo", "P4suta/Snaply", "--repo", "P4suta/Snaply"],
+        vec!["--repo", "34dipity/Snaply", "--repo", "34dipity/Snaply"],
     ] {
         let output = run(&args);
         assert!(!output.status.success(), "{args:?}");
